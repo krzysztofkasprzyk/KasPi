@@ -33,9 +33,9 @@ def initialize_yolo_model(line_points,video_path,slow_factor,x_resolution,y_reso
     w, h, fps = (int(video_to_process.get(x)) for x in (cv2.CAP_PROP_FRAME_WIDTH, cv2.CAP_PROP_FRAME_HEIGHT, cv2.CAP_PROP_FPS))
     classes_to_count = [0,1,2,3,5,6,7]  # person and car classes for count
     print(w,h,fps)
-
-    stream = CamGear(source='https://youtu.be/TfOOzM6mPT4', stream_mode=True,
-                     logging=True,Quality=240).start()  # YouTube Video URL as input
+    options = {"STREAM_RESOLUTION": "480p"}
+    stream = CamGear(source='https://youtu.be/B0YjuKbVZ5w', stream_mode=True,
+                     logging=True,**options).start()  # YouTube Video URL as input
     # Init Object Counter
     counter = object_counter.ObjectCounter()
     counter.set_args(view_img=True,draw_tracks=False,
@@ -66,8 +66,8 @@ def initialize_yolo_model(line_points,video_path,slow_factor,x_resolution,y_reso
         #im0 = cv2.resize(im0, (x_resolution,y_resolution))
         # Pobieranie danych od użytkownika
         print(im0.shape)
-        x, y, z, t = map(int, input("Wprowadź dane w formacie 'start:koniec,start:koniec': ").split(','))
-        im0 = im0[x:y,z:t]
+        #x, y, z, t = map(int, input("Wprowadź dane w formacie 'start:koniec,start:koniec': ").split(','))
+        #im0 = im0  #[x:y,z:t]
         # Dzielenie danych na fragmenty za pomocą przecinka i dwukropka, a następnie przetworzenie ich na listę
 
         tracks = yolo_model.track(im0,persist=True, show=False,

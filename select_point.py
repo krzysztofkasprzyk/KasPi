@@ -4,8 +4,9 @@ from config_kaspi import *
 def select_line_points(video_path,x_resolution,y_resolution):
     cap = cv2.VideoCapture(video_path)
     assert cap.isOpened(), "Error reading video file"
-    stream = CamGear(source='https://youtu.be/TfOOzM6mPT4', stream_mode=True,
-                     logging=True).start()  # YouTube Video URL as input
+    options = {"STREAM_RESOLUTION": "480p"}
+    stream = CamGear(source='https://youtu.be/B0YjuKbVZ5w', stream_mode=True,
+                     logging=True, **options).start()  # YouTube Video URL as input
     # Ustaw domyślne wartości punktów linii
     line_points = [(20, 400), (1080, 400)]
 
@@ -19,8 +20,8 @@ def select_line_points(video_path,x_resolution,y_resolution):
         # Wyświetl obraz wideo
         # frame = frame[80:280, 150:330]
         print(frame.shape)
-        x, y, z, t = map(int, input("Wprowadź dane w formacie 'start:koniec,start:koniec': ").split(','))
-        frame = frame[x:y, z:t]
+        #x, y, z, t = map(int, input("Wprowadź dane w formacie 'start:koniec,start:koniec': ").split(','))
+        frame = frame #[x:y, z:t]
         #frame = cv2.resize(frame,(x_resolution,y_resolution))
 
         cv2.imshow('Select Points', frame)
