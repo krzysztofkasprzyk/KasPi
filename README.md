@@ -1,6 +1,12 @@
-# KasPi · Counting pedestrians and cars in video
+# KasPi · Video Traffic Counter
 
 KasPi is a Raspberry Pi traffic measurement project. An operator draws a line on a video frame, then YOLOv8 tracks people and cars crossing it. The application records counts in both directions and plots how they change over time.
+
+**Technology stack** · Python, Raspberry Pi, YOLOv8n, OpenCV, Tkinter, Pillow, Matplotlib
+
+## How it works
+
+Imagine a camera overlooking a crossing. Instead of counting every detection in every frame, the prototype tracks objects relative to a line drawn by the operator. The two count series show how traffic moves across that line in each direction.
 
 ## From video to counts
 
